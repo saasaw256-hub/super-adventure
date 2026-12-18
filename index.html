@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grand Line Rollers</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header><div><h1>☠ GRAND LINE ROLLERS</h1><p>Roll • Collect • Upgrade • Rebirth</p></div><div class="top-actions"><span id="berries">🍓 5,000 berries</span><button id="menuBtn">Main menu</button></div></header>
+  <nav id="tabs"><button data-tab="roll" class="active">Roll</button><button data-tab="index">Character Index</button><button data-tab="storage">Storage</button><button data-tab="vault">Vault</button><button data-tab="upgrades">Upgrades</button><button data-tab="bosses">Bosses</button></nav>
+  <main>
+    <section id="roll" class="panel active">
+      <div class="stats"><div>Luck <b id="luckStat">1.00x</b></div><div>Income/sec <b id="incomeStat">0</b></div><div>Roll streak <b id="streakStat">0/10</b></div><div>Rebirths <b id="rebirthStat">0</b></div></div>
+      <div class="roll-area"><div id="rollStage" class="roll-stage"><div class="question">?</div><p>Ready to discover your next legend?</p></div>
+      <div class="roll-buttons"><button id="rollBtn" class="primary">ROLL · 1,000 🍓</button><button id="multiBtn">MULTI ROLL (3)</button><button id="autoBtn">AUTO ROLL 🔒</button></div>
+      <p id="eventText" class="event"></p></div>
+      <div class="upgrade-strip"><button id="equipBestBtn">Equip best characters</button><button id="rebirthBtn">Rebirth (1,000,000 🍓)</button><button id="tutorialBtn">Tutorial</button></div>
+    </section>
+    <section id="index" class="panel"><div class="section-head"><div><h2>Character Index</h2><p>Discover characters to earn collection rewards.</p></div><select id="sortIndex"><option value="power">Sort: Power</option><option value="income">Sort: Income</option><option value="rarity">Sort: Rarity</option></select></div><div id="indexGrid" class="card-grid"></div></section>
+    <section id="storage" class="panel"><div class="section-head"><div><h2>Your Storage</h2><p id="storageCount">0 / 20 spaces</p></div><div><button id="multiSellBtn">Multi sell: OFF</button><button id="multiCraftBtn">Multi craft duplicates</button></div></div><div id="storageGrid" class="card-grid"></div><div class="muted">Select cards to sell while Multi sell is ON. Selling returns 25% of the character's base income (rounded down).</div></section>
+    <section id="vault" class="panel"><div class="section-head"><div><h2>Vault</h2><p id="vaultCount">0 / 1 spaces</p></div></div><div id="vaultGrid" class="card-grid"></div><p class="muted">Vault characters survive rebirths. Select a stored character to move it back to storage.</p></section>
+    <section id="upgrades" class="panel"><h2>Upgrades</h2><p>Purchase permanent account upgrades with berries.</p><div id="upgradeShop" class="shop-grid"></div><h3>Upgrade cards</h3><div id="upgradeCards" class="shop-grid"></div></section>
+    <section id="bosses" class="panel"><h2>Boss Arena</h2><p>Bosses respawn 5 minutes after defeat. Rewards are rolled from their individual drop pools.</p><div id="bossGrid" class="boss-grid"></div></section>
+  </main>
+</div>
+<div id="menu" class="overlay"><div class="modal"><h1>Grand Line Rollers</h1><p>Start a new adventure or continue your voyage.</p><button id="newGame" class="primary">New Game</button><button id="returnGame">Return to Game</button><hr><h3>Load game from save code</h3><textarea id="loadCode" maxlength="30" placeholder="Paste your 20–30 character save code"></textarea><button id="loadBtn">Load Game</button><p id="menuMsg" class="muted"></p><button id="closeMenu">Close menu</button></div></div>
+<div id="tutorial" class="overlay"><div class="modal"><h2>How to play</h2><ol><li>Roll for characters. Each character generates berries every second while in storage.</li><li>Discover new characters to earn index rewards.</li><li>Equip your strongest earners, sell extras, and combine three duplicates to upgrade their tier.</li><li>Defeat bosses for rare upgrade cards. Store prized characters in your vault before rebirthing.</li><li>Rebirth resets berries, storage, and upgrades, but preserves vault characters and grants permanent luck.</li></ol><button id="skipTutorial">Got it / Skip tutorial</button></div></div>
+<div id="toast"></div>
+<script src="game.js"></script>
+</body></html>
